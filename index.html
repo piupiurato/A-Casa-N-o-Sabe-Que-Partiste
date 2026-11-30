@@ -1,0 +1,183 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A Casa Não Sabe Que Partiste</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one quiet night scene, centred — house, countdown, one action */
+:root{
+  --night:#0b0c18; --night2:#16142a; --ink:#f3e8d8; --muted:#a59bb5;
+  --window:#ffbf66; --ember:#ff9f45; --line:rgba(243,232,216,.14);
+  --display:"Crimson Text", Georgia, "Times New Roman", serif;
+  --body:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+html,body{min-height:100%}
+body{
+  background:radial-gradient(120% 80% at 50% 0%, var(--night2), var(--night) 70%);
+  background-color:var(--night); color:var(--ink); font-family:var(--body);
+  padding-left:max(16px, env(safe-area-inset-left,0px));
+  padding-right:max(16px, env(safe-area-inset-right,0px));
+  padding-block:32px 48px;
+}
+canvas#stars{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+main{position:relative; z-index:1; max-width:640px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:28px; text-align:center}
+.house{width:min(220px,55vw); height:auto; overflow:visible}
+.house .win{fill:var(--window); transition:filter .6s}
+.playing .house .win{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.72}}
+.glow{filter:blur(18px); opacity:.55}
+.eyebrow{font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--ember); margin:0}
+h1{font-family:var(--display); font-style:italic; font-weight:400; font-size:clamp(34px,7.5vw,58px); line-height:1.05; margin:6px 0 0; text-wrap:balance}
+.clock{display:flex; gap:clamp(10px,3vw,22px); justify-content:center; font-variant-numeric:tabular-nums}
+.unit{display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0}
+.num{font-family:var(--display); font-weight:600; font-size:clamp(48px,14vw,96px); line-height:1}
+.lab{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted)}
+.sep{font-family:var(--display); font-size:clamp(40px,11vw,80px); line-height:1; color:var(--line); align-self:flex-start}
+.when{color:var(--muted); font-size:14px; margin:0}
+.player{display:flex; flex-direction:column; align-items:center; gap:10px}
+button.play{
+  font:500 15px var(--body); color:var(--ink); background:transparent;
+  border:1px solid var(--line); border-radius:999px; padding:12px 22px; cursor:pointer;
+  display:inline-flex; align-items:center; gap:10px;
+}
+button.play:hover{border-color:var(--window)}
+button.play:focus-visible,a.cta:focus-visible{outline:2px solid var(--window); outline-offset:3px}
+button.play[disabled]{opacity:.45; cursor:default}
+.note{font-size:13px; color:var(--muted); margin:0; max-width:40ch}
+a.cta{
+  display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+  font:600 16px var(--body); color:#1a1206; background:var(--window);
+  padding:15px 28px; border-radius:999px; box-shadow:0 0 0 0 rgba(255,191,102,.5);
+}
+.final a.cta{animation:pulse 1.8s ease-out infinite; font-size:18px; padding:18px 34px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,191,102,.55)}100%{box-shadow:0 0 0 22px rgba(255,191,102,0)}}
+.msg{font-family:var(--display); font-style:italic; font-size:22px; margin:0; min-height:1.3em}
+@media (prefers-reduced-motion:reduce){.playing .house .win,.final a.cta{animation:none}}
+</style>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<main id="app">
+  <svg class="house" viewBox="0 0 220 190" aria-hidden="true">
+    <rect class="win glow" x="88" y="104" width="44" height="36"/>
+    <path d="M20 86 L110 20 L200 86 Z" fill="#05050c"/>
+    <rect x="148" y="30" width="18" height="40" fill="#05050c"/>
+    <rect x="38" y="82" width="144" height="100" fill="#05050c"/>
+    <rect class="win" x="90" y="106" width="40" height="32"/>
+    <path d="M110 106 V138 M90 122 H130" stroke="#05050c" stroke-width="3"/>
+    <rect x="52" y="130" width="22" height="52" fill="#141222"/>
+  </svg>
+
+  <div>
+    <p class="eyebrow">Estreia no YouTube</p>
+    <h1>A Casa Não Sabe Que Partiste</h1>
+  </div>
+
+  <div class="clock" role="timer" aria-live="off" aria-label="Tempo até à estreia">
+    <div class="unit"><span class="num" id="h">00</span><span class="lab">horas</span></div>
+    <span class="sep">:</span>
+    <div class="unit"><span class="num" id="m">00</span><span class="lab">minutos</span></div>
+    <span class="sep">:</span>
+    <div class="unit"><span class="num" id="s">00</span><span class="lab">segundos</span></div>
+  </div>
+  <p class="when" id="when"></p>
+
+  <p class="msg" id="msg" aria-live="polite"></p>
+
+  <div class="player" id="player">
+    <button class="play" id="play" type="button"><span id="playIcon">▶</span> <span id="playTxt">Ouvir a música enquanto espero</span></button>
+    <p class="note" id="note">A música para sozinha um minuto antes da estreia, para teres tempo de entrar.</p>
+  </div>
+
+  <a class="cta" id="cta" href="https://youtu.be/Cg4ilmPfzoQ" target="_blank" rel="noopener">Ir para a estreia no YouTube →</a>
+</main>
+
+<audio id="audio" src="musica.mp3" loop preload="auto"></audio>
+
+<script>
+// Estreia: 1 de dezembro de 2026, 00:00 em Lisboa (UTC+0 no inverno)
+const PREMIERE = new Date('2026-12-01T00:00:00Z').getTime();
+const STOP_BEFORE = 60 * 1000;   // música para 1 minuto antes
+const FADE = 6000;
+
+const $ = id => document.getElementById(id);
+const audio = $('audio'), app = document.body;
+let stopped = false, fading = false;
+
+$('when').textContent = new Date(PREMIERE).toLocaleString('pt-PT', {
+  weekday:'long', day:'numeric', month:'long', hour:'2-digit', minute:'2-digit', timeZone:'Europe/Lisbon'
+}) + ' (hora de Portugal)';
+
+function setPlayingUI(on){
+  app.classList.toggle('playing', on);
+  $('playIcon').textContent = on ? '❚❚' : '▶';
+  $('playTxt').textContent = on ? 'Pausar a música' : 'Ouvir a música enquanto espero';
+}
+
+$('play').addEventListener('click', () => {
+  if (stopped) return;
+  if (audio.paused) { audio.volume = 1; audio.play().then(() => setPlayingUI(true)).catch(() => {}); }
+  else { audio.pause(); setPlayingUI(false); }
+});
+
+function fadeOutAndStop(){
+  if (fading) return; fading = true;
+  const start = audio.volume, t0 = performance.now();
+  (function step(now){
+    const k = Math.min(1, (now - t0) / FADE);
+    audio.volume = Math.max(0, start * (1 - k));
+    if (k < 1 && !audio.paused) requestAnimationFrame(step);
+    else { audio.pause(); setPlayingUI(false); }
+  })(t0);
+}
+
+function enterFinal(){
+  if (stopped) return; stopped = true;
+  if (!audio.paused) fadeOutAndStop();
+  $('play').disabled = true;
+  $('note').textContent = 'A música parou para não perderes o início.';
+  app.classList.add('final');
+}
+
+$('cta').addEventListener('click', () => { if (!audio.paused) { audio.pause(); setPlayingUI(false); } });
+
+const pad = n => String(n).padStart(2, '0');
+function tick(){
+  const left = PREMIERE - Date.now();
+  const t = Math.max(0, left), sec = Math.floor(t / 1000);
+  $('h').textContent = pad(Math.floor(sec / 3600));
+  $('m').textContent = pad(Math.floor(sec % 3600 / 60));
+  $('s').textContent = pad(sec % 60);
+  if (left <= STOP_BEFORE) {
+    enterFinal();
+    $('msg').textContent = left > 0 ? 'Está quase. Entra já na estreia.' : 'A estreia já começou.';
+    $('cta').textContent = left > 0 ? 'Entrar na estreia agora →' : 'Ver a estreia agora →';
+  }
+}
+tick(); setInterval(tick, 250);
+
+// céu estrelado discreto
+const c = $('stars'), ctx = c.getContext('2d');
+let stars = [];
+function size(){
+  const d = window.devicePixelRatio || 1;
+  c.width = innerWidth * d; c.height = innerHeight * d; ctx.setTransform(d,0,0,d,0,0);
+  stars = Array.from({length: Math.round(innerWidth * innerHeight / 5000)}, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight * .75,
+    r: Math.random() < .85 ? .8 : 1.4, p: Math.random() * 6.28, s: .4 + Math.random()
+  }));
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(t){
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const s of stars){
+    const a = still ? .6 : .35 + .45 * (0.5 + 0.5 * Math.sin(t / 1000 * s.s + s.p));
+    ctx.fillStyle = `rgba(255,248,230,${a})`;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
+  }
+  if (!still) requestAnimationFrame(draw);
+}
+size(); addEventListener('resize', size); requestAnimationFrame(draw);
+</script>
+
+</body></html>
